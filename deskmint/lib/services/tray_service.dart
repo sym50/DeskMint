@@ -1,0 +1,88 @@
+import 'package:tray_manager/tray_manager.dart';
+import 'package:window_manager/window_manager.dart';
+import '../models/shortcut_item.dart';
+import 'config_service.dart';
+
+/// Windows 系统托盘服务（支持 --minimized 静默驻留 + 极简右键菜单）
+class DeskMintTrayService with TrayListener {
+  final AppController controller;
+
+  final Future<void> Function() saveWindowBounds;
+
+  DeskMintTrayService(this.controller, {required this.saveWindowBounds});
+
+  Future<void> init() async {
+    trayManager.addListener(this);
+    await trayManager.setIcon('assets/deskmint_icon.ico');
+    await trayManager.setToolTip('DeskMint — 桌面图标工坊与守护');
+    await _rebuildMenu();
+  }
+
+  Future<void> _rebuildMenu() async {
+    final menu = Menu(
+      items: [
+        MenuItem(key: 'show', label: '打开 DeskMint'),
+        MenuItem.separator(),
+        MenuItem(key: 'toggle_theme', label: '切换黑/白主题'),
+        MenuItem.separator(),
+        MenuItem(key: 'exit', label: '退出 DeskMint'),
+      ],
+    );
+    await trayManager.setContextMenu(menu);
+  }
+
+  @override
+  void onTrayIconMouseDown() async {
+    final visible = await windowManager.isVisible();
+    if (visible) {
+      await saveWindowBounds();
+      await windowManager.hide();
+    } else {
+      await windowManager.show();
+      await windowManager.focus();
+    }
+  }
+
+  @override
+  void onTrayIconRightMouseDown() {
+    trayManager.popUpContextMenu();
+  }
+
+  @override
+  void onTrayMenuItemClick(MenuItem menuItem) async {
+    switch (menuItem.key) {
+      case 'show':
+        await windowManager.show();
+        await windowManager.focus();
+        break;
+      case 'toggle_theme':
+        controller.toggleDark();
+        break;
+      case 'exit':
+        if (controller.iconOperationBusy) {
+          controller.showToast('请等待当前操作完成');
+          break;
+        }
+        await exit();
+        break;
+    }
+  }
+
+  Future<void> showBackgroundNotice() async {
+    await trayManager.setToolTip('DeskMint 正在后台守护 · 点击托盘图标打开');
+  }
+
+  Future<void> exit() async {
+    await saveWindowBounds();
+    DeskMintConfigService.saveNow(controller);
+    try {
+      await trayManager.destroy();
+    } finally {
+      await windowManager.destroy();
+    }
+  }
+
+  void dispose() {
+    trayManager.removeListener(this);
+  }
+}

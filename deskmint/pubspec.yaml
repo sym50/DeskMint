@@ -1,0 +1,33 @@
+name: deskmint
+description: DeskMint desktop UI rewritten in Flutter with YesPlayMusic 3.0 zero-Material design language.
+publish_to: "none"
+version: 2.0.17+18
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  window_manager: ^0.4.3
+  tray_manager: ^0.2.3
+  desktop_drop: ^0.5.0
+  file_selector: ^1.0.3
+  flutter_rust_bridge: 2.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: false
+  shaders:
+    - shaders/deskmint_liquid_glass.frag
+  assets:
+    - assets/deskmint_icon.png
+    - assets/deskmint_icon.ico
+  fonts:
+    - family: Lucide
+      fonts:
+        - asset: assets/fonts/lucide.ttf
