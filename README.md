@@ -9,7 +9,9 @@
 
 ## 实机展示
 
-<p align="center"><img src="docs/images/deskmint-v2.0.17-library.jpg" alt="DeskMint 2.0.17 的 Windows 图标库界面" width="449"></p>
+![DeskMint 发布封面](docs/images/deskmint-release-cover.png)
+
+封面根据两张实机图合成。[原尺寸图标库截图](docs/images/deskmint-library.png) · [原尺寸桌面图标效果](docs/images/deskmint-desktop.png)
 
 ## 功能
 
