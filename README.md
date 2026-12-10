@@ -4,7 +4,7 @@
 
 **[下载 v2.0.17 · Windows x64](https://github.com/sym50/DeskMint/releases/tag/v2.0.17)**
 
-- **安装版（推荐）** · 运行 `DeskMint-2.0.17-windows-x64-Setup.exe`，可选择 C 盘或 D 盘，内置 VC++ 运行库。
+- **安装版（推荐）** · 运行 `DeskMint-2.0.17-windows-x64-Setup.exe`
 - **免安装版** · 完整解压 `DeskMint-2.0.17-windows-x64.zip`，运行目录里的 `deskmint.exe`。
 
 ## 实机展示
